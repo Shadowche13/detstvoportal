@@ -2,8 +2,13 @@
 <html lang="bg">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Детство</title>
+
+    <!-- Мета тагове за собственост и потвърждение в Google Search Console -->
+    <meta name="author" content="Димитър Траянов">
+    <meta name="google-site-verification" content="ТУК_СЛОЖИ_КОДА_ОТ_GOOGLE_SEARCH_CONSOLE">
+
     <link rel="stylesheet" href="style.css">
 
     <!-- Иконка за таба в браузъра -->
@@ -24,24 +29,14 @@
     <!-- Основен сайт -->
     <div id="site" style="display: none;">
         <header class="bogify-header">
-            <div style="display: flex; align-items: center; gap: 12px;">
-                <h1 class="logo" onclick="showHomeView()">Детство</h1>
-            </div>
-
+            <h1 class="logo" onclick="showHomeView()">Детство</h1>
             <div class="header-right">
-                <button class="home-btn animated-click-btn" onclick="playRandomTitle()" style="background: #e50914; border: none;">🎲 <span class="btn-text">Случайно</span></button>
-                
-                <!-- Поле за търсене с контейнер за стъкления Dropdown -->
-                <div class="search-container" style="position: relative;">
-                    <div class="search-box">
-                        <span class="material-icons">search</span>
-                        <input type="text" id="search-input" placeholder="Търсене..." oninput="handleSearch(this.value)" autocomplete="off">
-                    </div>
-                    <div id="search-dropdown" style="display: none; position: absolute; top: calc(100% + 8px); left: 0; width: 280px; background: rgba(18, 18, 18, 0.95); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; box-shadow: 0 15px 35px rgba(0,0,0,0.8); z-index: 2000; overflow: hidden; max-height: 380px; overflow-y: auto;"></div>
+                <button class="home-btn" onclick="playRandomTitle()" style="background: #e50914; border: none;">🎲 Случайно</button>
+                <div class="search-box">
+                    <span class="material-icons">search</span>
+                    <input type="text" id="search-input" placeholder="Търсене на филм, сериал или книга..." oninput="handleSearch(this.value)">
                 </div>
-
-                <button class="home-btn animated-click-btn" onclick="showFavoritesView()" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);">❤️ <span class="btn-text">Любими</span></button>
-                <button class="home-btn animated-click-btn" onclick="showHomeView()">🏠 <span class="btn-text">Начало</span></button>
+                <button class="home-btn" onclick="showHomeView()">Начало</button>
             </div>
         </header>
         
@@ -56,9 +51,11 @@
                 </div>
                 
                 <!-- Секция "Продължи гледането" -->
-                <div id="continue-watching-section" style="display: none; margin: 20px 0; padding: 0 5px;">
+                <div id="continue-watching-section" style="display: none; margin: 20px 0; padding: 0 10px;">
                     <h3 style="color: #fff; margin-bottom: 12px; font-size: 1.2rem;">Продължи гледането</h3>
-                    <div id="continue-watching-grid" style="display: flex; gap: 15px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: thin;"></div>
+                    <div id="continue-watching-grid" style="display: flex; gap: 15px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: thin;">
+                        <!-- Тук динамично се зареждат клиповете -->
+                    </div>
                 </div>
                 
                 <!-- Филтри / Категории -->
@@ -66,85 +63,46 @@
                     <button class="filter-chip active" onclick="filterByCategory('Всички', this)">Всички</button>
                     <button class="filter-chip" onclick="filterByCategory('Сериал', this)">Сериали</button>
                     <button class="filter-chip" onclick="filterByCategory('Филм', this)">Филми</button>
-                    <button class="filter-chip" onclick="filterByCategory('Книга', this)">📚 Книги</button>
+                    <button class="filter-chip" onclick="filterByCategory('Книга', this)">Книги</button>
                 </div>
                 
                 <!-- Секция с картички -->
                 <div id="media-grid">Зареждане на каталога...</div>
             </div>
-
-            <!-- Екран за Любими -->
-            <div id="favorites-view" class="view-section" style="display: none;">
-                <h2 style="color: #fff; margin-bottom: 20px; font-size: 1.8rem;">❤️ Любими заглавия</h2>
-                <div id="favorites-grid" class="media-grid-container"></div>
-            </div>
             
+            <!-- Екран за сезони -->
             <div id="seasons-view" class="view-section" style="display: none;"></div>
+            
+            <!-- Екран за епизоди -->
             <div id="episodes-view" class="view-section" style="display: none;"></div>
+            
+            <!-- Екран за гледане (плейър) / четене -->
             <div id="watch-view" class="view-section" style="display: none;"></div>
         </main>
     </div>
 
-    <!-- Модално меню за зарчето -->
-    <div id="dice-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(5, 5, 5, 0.75); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); z-index: 9999; justify-content: center; align-items: center; animation: fadeInModal 0.3s ease;">
-        <div style="background: rgba(18, 18, 18, 0.75); border: 1px solid rgba(255, 255, 255, 0.1); padding: 35px; border-radius: 20px; text-align: center; max-width: 400px; width: 90%; box-shadow: 0 25px 60px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.1); backdrop-filter: blur(10px);">
-            <div id="dice-animation-container">
-                <span style="font-size: 85px; display: inline-block; animation: spinDice 0.7s infinite cubic-bezier(0.4, 0, 0.2, 1); filter: drop-shadow(0 0 15px rgba(229,9,20,0.4));">🎲</span>
-                <p style="color: #ccc; font-size: 1.05rem; margin-top: 15px; font-weight: 500; letter-spacing: 0.5px;">Теглим ти късмет...</p>
-            </div>
-            <div id="dice-result-container" style="display: none; animation: popUpResult 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;">
-                <p style="color: #e50914; font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px;">✨ Твоят избор за днес</p>
-                <div style="width: 135px; aspect-ratio: 2/3; margin: 0 auto 15px auto; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.7); border: 1px solid rgba(255,255,255,0.1);">
-                    <img id="lucky-poster" src="" style="width:100%; height:100%; object-fit:cover;">
-                </div>
-                <h3 id="lucky-title" style="color: #fff; font-size: 1.3rem; font-weight: 700; margin-bottom: 6px;"></h3>
-                <p id="lucky-kind" style="color: #aaa; font-size: 0.9rem; margin-bottom: 25px;"></p>
-                <div style="display: flex; gap: 12px; justify-content: center;">
-                    <button id="lucky-go-btn" class="home-btn animated-click-btn" style="flex: 1; padding: 12px; font-size: 1rem; border-radius: 8px;">Гледай / Отвори</button>
-                    <button id="lucky-re-btn" class="animated-click-btn" style="background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.12); padding: 12px 18px; border-radius: 8px; cursor: pointer; font-size: 1rem; font-weight: 600;" onmouseover="this.style.background='rgba(255,255,255,0.15)'" onmouseout="this.style.background='rgba(255,255,255,0.08)'">🔄 Пак</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Затъмняващ екран при задействан Sleep Timer -->
-    <div id="sleep-screen-overlay" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #000; z-index: 99999; justify-content: center; align-items: center; flex-direction: column; color: #777; font-size: 1.2rem; cursor: pointer;">
-        <div style="font-size: 50px; margin-bottom: 15px;">🌙</div>
-        <p>Режимът за заспиване изгаси екрана.</p>
-        <p style="font-size: 0.9rem; margin-top: 10px; color: #444;">Кликни където и да е, за да се събудиш.</p>
-    </div>
-
-    <style>
-    @keyframes spinDice {
-        0% { transform: rotate(0deg) scale(1); }
-        50% { transform: rotate(180deg) scale(1.15); }
-        100% { transform: rotate(360deg) scale(1); }
-    }
-    @keyframes fadeInModal {
-        from { opacity: 0; }
-        to { opacity: 1; }
-    }
-    @keyframes popUpResult {
-        0% { transform: scale(0.85); opacity: 0; }
-        100% { transform: scale(1); opacity: 1; }
-    }
-    .animated-click-btn {
-        transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.15s ease;
-    }
-    .animated-click-btn:active {
-        transform: scale(0.93);
-    }
-    .home-btn, .media-card, .filter-chip {
-        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .home-btn:active, .filter-chip:active {
-        transform: scale(0.95);
-    }
-    </style>
-
+    <!-- Зареждане на скриптовете в правилния ред -->
     <script src="config.js"></script>
     <script src="player.js"></script>
     <script src="app.js"></script>
+    <script>
+        function playRandomTitle() {
+            if (typeof globalCatalogData === "undefined" || globalCatalogData.length === 0) return;
+            const showsMap = {};
+            globalCatalogData.forEach(item => {
+                if (!showsMap[item.title]) showsMap[item.title] = item;
+            });
+            const uniqueShows = Object.values(showsMap);
+            if (uniqueShows.length === 0) return;
+            const randomShow = uniqueShows[Math.floor(Math.random() * uniqueShows.length)];
+            
+            if (randomShow.kind.toLowerCase() === 'книга' || randomShow.isBook) {
+                openBookReader(randomShow);
+            } else {
+                openSeasonsView(randomShow.title);
+            }
+        }
+    </script>
 
     <!-- Известие за поверителност -->
     <div id="privacy-banner" style="display: none; position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); width: calc(100% - 32px); max-width: 640px; background: rgba(15, 15, 15, 0.75); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 12px; padding: 12px 16px; color: #ddd; font-size: 0.85rem; line-height: 1.4; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7); z-index: 99999; align-items: center; justify-content: space-between; gap: 14px;">
