@@ -24,7 +24,7 @@ function setupPinLockMechanism() {
             <div style="text-align: center; background: #181818; padding: 40px; border-radius: 12px; border: 1px solid #333; width: 100%; max-width: 400px; box-shadow: 0 10px 25px rgba(0,0,0,0.5);">
                 <h2 style="color: #e50914; margin-bottom: 10px; font-size: 2rem;">Детство</h2>
                 <p style="color: #aaa; margin-bottom: 25px; font-size: 0.9rem;">Въведете 6-цифрен код за достъп:</p>
-                <input type="text" inputmode="numeric" id="desktop-pin-input" maxlength="6" placeholder="••••••" style="width: 100%; padding: 12px; font-size: 1.5rem; text-align: center; background: #111; color: #fff; border: 1px solid #444; border-radius: 6px; letter-spacing: 5px; outline: none; margin-bottom: 15px; box-sizing: border-box;" />
+               <input type="text" inputmode="numeric" id="desktop-pin-input" maxlength="6" placeholder="••••••" style="width: 100%; padding: 12px; font-size: 1.5rem; text-align: center; background: #111; color: #fff; border: 1px solid #444; border-radius: 6px; letter-spacing: 5px; outline: none; margin-bottom: 15px; box-sizing: border-box; -webkit-text-security: disc; text-security: disc;" />
                 <button id="desktop-pin-btn" style="width: 100%; padding: 12px; background: #e50914; color: #fff; border: none; border-radius: 6px; font-size: 1rem; font-weight: bold; cursor: pointer;">Вход</button>
                 <div id="desktop-lock-error" style="color: #e50914; margin-top: 15px; font-size: 0.9rem; min-height: 20px;"></div>
             </div>
